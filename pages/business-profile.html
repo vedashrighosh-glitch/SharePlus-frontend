@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f2933">
+  <title>SharePlus - Business Profile</title>
+  <link rel="stylesheet" href="/css/business-profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="business-profile-page">
+    <header class="topbar">
+      <a class="brand" href="/pages/dashboard.html" aria-label="SharePlus dashboard">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SharePlus</span>
+      </a>
+      <a class="back-link" href="/resources">
+        <span aria-hidden="true">←</span>
+        Back to My Resources
+      </a>
+    </header>
+
+    <main id="main-content" class="page-content">
+      <section class="page-heading" aria-labelledby="business-profile-title">
+        <div>
+          <p class="eyebrow">BUSINESS SETTINGS</p>
+          <h1 id="business-profile-title">Business Profile</h1>
+          <p class="page-description">
+            Add your business details to manage your SharePlus resources.
+          </p>
+        </div>
+      </section>
+
+      <section class="form-card" aria-labelledby="business-details-title">
+        <div class="section-heading">
+          <p class="eyebrow">BUSINESS DETAILS</p>
+          <h2 id="business-details-title">Business Information</h2>
+        </div>
+
+        <form id="businessProfileForm" method="post">
+          <p id="businessProfileMessage" class="form-message" role="status" aria-live="polite" hidden></p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="businessName">Business Name</label>
+              <input
+                type="text"
+                id="businessName"
+                name="business_name"
+                autocomplete="organization"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="industry">Industry</label>
+              <input
+                type="text"
+                id="industry"
+                name="industry"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="city">City</label>
+              <input
+                type="text"
+                id="city"
+                name="city"
+                autocomplete="address-level2"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="area">Area</label>
+              <input
+                type="text"
+                id="area"
+                name="area"
+                autocomplete="address-level3"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="saveBusinessProfileButton" class="primary-button">
+              Save Business Profile
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        SharePlus <span aria-hidden="true">·</span> Industrial Resource Sharing &amp; Capacity Optimisation
+      </footer>
+    </main>
+  </div>
+
+  <script src="/js/business-profile.js"></script>
+</body>
+</html>
+
+

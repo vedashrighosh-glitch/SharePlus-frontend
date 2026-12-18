@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f2933">
+  <title>SharePlus - Dashboard</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar" aria-label="Dashboard sidebar">
+      <p class="sidebar-heading">Workspace</p>
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <a class="nav-item active" href="#" aria-current="page">
+          <span class="nav-icon" aria-hidden="true">▦</span>
+          <span>Dashboard</span>
+        </a>
+        <a class="nav-item" href="/pages/profile.html">
+          <span class="nav-icon" aria-hidden="true">○</span>
+          <span>My Profile</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon" aria-hidden="true">▤</span>
+          <span>My Resources</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon" aria-hidden="true">+</span>
+          <span>Add Resource</span>
+        </a>
+        <a class="nav-item" href="#">
+          <span class="nav-icon" aria-hidden="true">↗</span>
+          <span>My Contributions</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a class="nav-item logout-link" href="/login">
+          <span class="nav-icon" aria-hidden="true">↪</span>
+          <span>Logout</span>
+        </a>
+      </div>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="SharePlus home">
+          <span class="brand-mark" aria-hidden="true">SP</span>
+          <span>SharePlus</span>
+        </a>
+
+        <div class="user-welcome">
+          <div class="user-copy">
+            <span class="welcome-label">Welcome back,</span>
+            <strong>Alex Morgan</strong>
+          </div>
+          <span class="user-avatar" aria-hidden="true">AM</span>
+        </div>
+      </header>
+
+      <main id="main-content" class="dashboard-content">
+        <section class="page-heading" aria-labelledby="dashboard-title">
+          <div>
+            <p class="eyebrow">OPERATIONS OVERVIEW</p>
+            <h1 id="dashboard-title">Dashboard</h1>
+            <p class="page-description">
+              Monitor shared resources, capacity and contributions across your network.
+            </p>
+          </div>
+          <a class="primary-action" href="#">+ Add Resource</a>
+        </section>
+
+        <section class="summary-grid" aria-label="Resource summary">
+          <article class="summary-card">
+            <div class="card-topline">
+              <span class="card-label">Total Resources</span>
+              <span class="card-icon" aria-hidden="true">▤</span>
+            </div>
+            <p class="card-value">48</p>
+            <p class="card-note">Across 6 facilities</p>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-topline">
+              <span class="card-label">Active Listings</span>
+              <span class="card-icon" aria-hidden="true">◉</span>
+            </div>
+            <p class="card-value">12</p>
+            <p class="card-note"><span class="status-dot"></span> Available to share</p>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-topline">
+              <span class="card-label">Contributions</span>
+              <span class="card-icon" aria-hidden="true">↗</span>
+            </div>
+            <p class="card-value">86</p>
+            <p class="card-note">Completed this quarter</p>
+          </article>
+
+          <article class="summary-card">
+            <div class="card-topline">
+              <span class="card-label">Pending Requests</span>
+              <span class="card-icon" aria-hidden="true">◷</span>
+            </div>
+            <p class="card-value">4</p>
+            <p class="card-note">Awaiting your review</p>
+          </article>
+        </section>
+
+        <section class="activity-panel" aria-labelledby="activity-title">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">LATEST UPDATES</p>
+              <h2 id="activity-title">Recent Activity</h2>
+            </div>
+            <a class="text-link" href="#">View all activity</a>
+          </div>
+
+          <ul class="activity-list">
+            <li class="activity-item">
+              <span class="activity-icon resource-icon" aria-hidden="true">▤</span>
+              <div class="activity-details">
+                <p class="activity-title">Steel cutting capacity listed</p>
+                <p class="activity-meta">North Plant <span aria-hidden="true">·</span> Resource listing</p>
+              </div>
+              <span class="activity-time">24 min ago</span>
+              <span class="activity-status status-published">Published</span>
+            </li>
+
+            <li class="activity-item">
+              <span class="activity-icon request-icon" aria-hidden="true">◷</span>
+              <div class="activity-details">
+                <p class="activity-title">Forklift capacity requested</p>
+                <p class="activity-meta">West Warehouse <span aria-hidden="true">·</span> Incoming request</p>
+              </div>
+              <span class="activity-time">1 hour ago</span>
+              <span class="activity-status status-pending">Pending</span>
+            </li>
+
+            <li class="activity-item">
+              <span class="activity-icon contribution-icon" aria-hidden="true">↗</span>
+              <div class="activity-details">
+                <p class="activity-title">CNC machining hours contributed</p>
+                <p class="activity-meta">East Facility <span aria-hidden="true">·</span> Capacity shared</p>
+              </div>
+              <span class="activity-time">Yesterday</span>
+              <span class="activity-status status-completed">Completed</span>
+            </li>
+
+            <li class="activity-item">
+              <span class="activity-icon update-icon" aria-hidden="true">↻</span>
+              <div class="activity-details">
+                <p class="activity-title">Packaging line availability updated</p>
+                <p class="activity-meta">Central Logistics <span aria-hidden="true">·</span> Listing update</p>
+              </div>
+              <span class="activity-time">Dec 15, 2026</span>
+              <span class="activity-status status-updated">Updated</span>
+            </li>
+          </ul>
+        </section>
+
+        <footer class="dashboard-footer">
+          SharePlus <span aria-hidden="true">·</span> Industrial Resource Sharing &amp; Capacity Optimisation
+        </footer>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>
+
+
+

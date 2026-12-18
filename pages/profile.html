@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f2933">
+  <title>SharePlus - My Profile</title>
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="profile-page">
+    <header class="topbar">
+      <a class="brand" href="/pages/dashboard.html" aria-label="SharePlus dashboard">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SharePlus</span>
+      </a>
+      <a class="back-link" href="/pages/dashboard.html">
+        <span aria-hidden="true">←</span>
+        Back to Dashboard
+      </a>
+    </header>
+
+    <main id="main-content" class="profile-content">
+      <section class="page-heading" aria-labelledby="profile-title">
+        <div>
+          <p class="eyebrow">ACCOUNT SETTINGS</p>
+          <h1 id="profile-title">My Profile</h1>
+          <p class="page-description">
+            Manage your account details and contact information.
+          </p>
+        </div>
+        <button type="button" id="editProfileButton" class="secondary-button">
+          Edit Profile
+        </button>
+      </section>
+
+      <div class="profile-layout">
+        <section class="profile-card" aria-labelledby="profile-details-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">PERSONAL DETAILS</p>
+              <h2 id="profile-details-title">Profile Information</h2>
+            </div>
+          </div>
+
+          <form id="profileForm" method="post">
+            <fieldset class="profile-photo-field">
+              <legend>Profile photo</legend>
+              <div class="profile-photo-row">
+                <div id="profilePhotoPreview" class="profile-photo-placeholder" role="img" aria-label="No profile photo selected">
+                  <span aria-hidden="true">+</span>
+                </div>
+                <div class="photo-upload">
+                  <label for="profilePhoto">Upload a photo</label>
+                  <input type="file" id="profilePhoto" name="profilePhoto" accept="image/*">
+                  <p class="field-help">Choose an image file for your profile photo.</p>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="fullName">Full Name</label>
+                <input type="text" id="fullName" name="full_name" autocomplete="name" placeholder="Enter your full name">
+              </div>
+
+              <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" autocomplete="username" placeholder="Enter your username">
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="Enter your email address">
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="Enter your phone number">
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" id="cancelChangesButton" class="secondary-button">
+                Cancel
+              </button>
+              <button type="button" id="saveChangesButton" class="primary-button">
+                Save Changes
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="account-card" aria-labelledby="account-info-title">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">ACCOUNT</p>
+              <h2 id="account-info-title">Account Information</h2>
+            </div>
+          </div>
+          <p class="account-description">
+            Additional account details will appear here when available.
+          </p>
+          <dl class="account-details">
+            <div class="account-detail">
+              <dt>Account ID</dt>
+              <dd id="accountId">Not available</dd>
+            </div>
+            <div class="account-detail">
+              <dt>Member Since</dt>
+              <dd id="accountCreatedAt">Not available</dd>
+            </div>
+            <div class="account-detail">
+              <dt>Account Status</dt>
+              <dd id="accountStatus">Not available</dd>
+            </div>
+          </dl>
+        </section>
+      </div>
+
+      <footer class="profile-footer">
+        SharePlus <span aria-hidden="true">·</span> Industrial Resource Sharing &amp; Capacity Optimisation
+      </footer>
+    </main>
+  </div>
+
+  <script src="/js/profile.js"></script>
+</body>
+</html>
+

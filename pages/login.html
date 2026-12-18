@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SharePlus - Log In</title>
+  <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+  <main class="register-container">
+    <section class="register-card" aria-labelledby="login-title">
+      <h1 id="login-title">Welcome Back</h1>
+      <p>Log in to your SharePlus account.</p>
+
+      <form id="loginForm" action="#" method="post">
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" required>
+        </div>
+
+        <div class="form-options">
+          <label for="showPassword">
+            <input type="checkbox" id="showPassword">
+            Show password
+          </label>
+        </div>
+
+        <div class="form-options">
+          <label for="rememberMe">
+            <input type="checkbox" id="rememberMe" name="rememberMe">
+            Remember me
+          </label>
+        </div>
+
+        <p class="forgot-password">
+          <a href="#">Forgot password?</a>
+        </p>
+
+        <button type="submit" id="loginButton">Log In</button>
+      </form>
+
+      <p class="login-link">
+        Don't have an account?
+        <a href="register.html">Create an account</a>
+      </p>
+    </section>
+  </main>
+
+  <script src="/js/login.js"></script>
+</body>
+</html>
+

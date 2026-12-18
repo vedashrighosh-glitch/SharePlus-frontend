@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f2933">
+  <title>SharePlus - My Resources</title>
+  <link rel="stylesheet" href="/css/resources.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="resources-page">
+    <header class="topbar">
+      <a class="brand" href="/pages/dashboard.html" aria-label="SharePlus dashboard">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SharePlus</span>
+      </a>
+      <a class="back-link" href="/pages/dashboard.html">
+        <span aria-hidden="true">←</span>
+        Back to Dashboard
+      </a>
+    </header>
+
+    <main id="main-content" class="resources-content">
+      <section class="page-heading" aria-labelledby="resources-title">
+        <div>
+          <p class="eyebrow">RESOURCE MANAGEMENT</p>
+          <h1 id="resources-title">My Resources</h1>
+          <p class="page-description">
+            Manage the resources you own and have listed.
+          </p>
+        </div>
+        <button type="button" id="addResourceButton" class="primary-button">
+          + Add New Resource
+        </button>
+      </section>
+
+      <section class="resources-panel" aria-labelledby="resource-list-title">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">YOUR LISTINGS</p>
+            <h2 id="resource-list-title">Resource List</h2>
+          </div>
+          <div class="resource-search">
+            <label for="resourceSearch">Search resources</label>
+            <input
+              type="search"
+              id="resourceSearch"
+              name="resource_search"
+              placeholder="Search by title or category"
+              autocomplete="off"
+              aria-controls="resourceList"
+            >
+          </div>
+        </div>
+
+        <p id="resourceMessage" class="resource-message" role="status" aria-live="polite">
+          Loading your resources...
+        </p>
+
+        <div id="resourceListContainer" class="resource-list-container">
+          <table id="resourceTable" class="resource-table" hidden>
+            <caption class="visually-hidden">Resources owned and listed by you</caption>
+            <thead>
+              <tr>
+                <th scope="col">Title</th>
+                <th scope="col">Category</th>
+                <th scope="col">Quantity</th>
+                <th scope="col">Unit</th>
+                <th scope="col">Price</th>
+                <th scope="col">Area</th>
+                <th scope="col">Status</th>
+                <th scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="resourceList"></tbody>
+          </table>
+        </div>
+
+        <div id="resourceEmptyState" class="empty-state" role="status" hidden>
+          <span class="empty-state-icon" aria-hidden="true">▤</span>
+          <h3>No resources listed yet</h3>
+          <p>You do not have any listed resources. Add a resource to get started.</p>
+          <button type="button" id="emptyStateAddResourceButton" class="secondary-button">
+            Add New Resource
+          </button>
+        </div>
+      </section>
+
+      <template id="resourceItemTemplate">
+        <tr class="resource-row">
+          <th scope="row" data-field="title"></th>
+          <td data-field="category"></td>
+          <td data-field="quantity"></td>
+          <td data-field="unit"></td>
+          <td data-field="price"></td>
+          <td data-field="area"></td>
+          <td><span class="resource-status" data-field="status"></span></td>
+          <td class="resource-actions">
+            <button type="button" class="secondary-button resource-edit-button" data-action="edit">
+              Edit
+            </button>
+            <button type="button" class="danger-button resource-delete-button" data-action="delete">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </template>
+    </main>
+  </div>
+
+  <script src="/js/resources.js"></script>
+</body>
+</html>
+

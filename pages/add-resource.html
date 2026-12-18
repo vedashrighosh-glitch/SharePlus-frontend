@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1f2933">
+  <title>SharePlus - Add Resource</title>
+  <link rel="stylesheet" href="/css/add-resource.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="resource-form-page">
+    <header class="topbar">
+      <a class="brand" href="/pages/dashboard.html" aria-label="SharePlus dashboard">
+        <span class="brand-mark" aria-hidden="true">SP</span>
+        <span>SharePlus</span>
+      </a>
+      <a class="back-link" href="/resources">
+        <span aria-hidden="true">←</span>
+        Back to My Resources
+      </a>
+    </header>
+
+    <main id="main-content" class="page-content">
+      <section class="page-heading" aria-labelledby="add-resource-title">
+        <div>
+          <p class="eyebrow">RESOURCE MANAGEMENT</p>
+          <h1 id="add-resource-title">Add Resource</h1>
+          <p class="page-description">
+            Add a resource you own to your SharePlus listings.
+          </p>
+        </div>
+      </section>
+
+      <section class="form-card" aria-labelledby="resource-details-title">
+        <div class="section-heading">
+          <p class="eyebrow">RESOURCE DETAILS</p>
+          <h2 id="resource-details-title">Listing Information</h2>
+        </div>
+
+        <form id="resourceForm" action="/api/resources" method="post">
+          <p id="formMessage" class="form-message" role="status" aria-live="polite" hidden></p>
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="resourceTitle">Resource Title</label>
+              <input
+                type="text"
+                id="resourceTitle"
+                name="title"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resourceCategory">Category</label>
+              <input
+                type="text"
+                id="resourceCategory"
+                name="category"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-group form-group-wide">
+              <label for="resourceDescription">Description</label>
+              <textarea
+                id="resourceDescription"
+                name="description"
+                rows="4"
+                required
+              ></textarea>
+            </div>
+
+            <div class="form-group">
+              <label for="resourceQuantity">Quantity</label>
+              <input
+                type="number"
+                id="resourceQuantity"
+                name="quantity"
+                min="0"
+                step="any"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resourceUnit">Unit</label>
+              <input
+                type="text"
+                id="resourceUnit"
+                name="unit"
+                autocomplete="off"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resourcePrice">Price <span class="optional-label">(optional)</span></label>
+              <input
+                type="number"
+                id="resourcePrice"
+                name="price"
+                min="0"
+                step="any"
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="resourceArea">Area</label>
+              <input
+                type="text"
+                id="resourceArea"
+                name="area"
+                autocomplete="address-level2"
+                required
+              >
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" id="submitResourceButton" class="primary-button">
+              Submit Resource
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <footer class="page-footer">
+        SharePlus <span aria-hidden="true">·</span> Industrial Resource Sharing &amp; Capacity Optimisation
+      </footer>
+    </main>
+  </div>
+
+  <script src="/js/add-resource.js"></script>
+</body>
+</html>
+
