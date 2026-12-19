@@ -77,7 +77,7 @@ function renderResources() {
           ${escapeHTML(resource.location)}
         </div>
         <div class="resource-card-bottom">
-          <span>Demo listing</span>
+          <span>${resource.quantity ?? "—"} ${escapeHTML(resource.unit || "")} · ₹${resource.price ?? "—"}/unit</span>
           <button type="button" data-details="${escapeHTML(resource.id)}">View details <span aria-hidden="true">↗</span></button>
         </div>
       </div>
@@ -121,6 +121,8 @@ resourceGrid.addEventListener("click", (event) => {
   detailDialog.querySelector(".detail-meta").innerHTML = `
     <div><span>Location</span><span>${escapeHTML(resource.location)}</span></div>
     <div><span>Availability</span><span>${escapeHTML(resource.availability)}</span></div>
+    <div><span>Quantity</span><span>${resource.quantity ?? "—"} ${escapeHTML(resource.unit || "")}</span></div>
+    <div><span>Price per unit</span><span>₹${resource.price ?? "—"}</span></div>
     <div><span>Contact</span><span>${escapeHTML(resource.contact)}</span></div>
   `;
   detailDialog.showModal();
@@ -167,30 +169,58 @@ document.querySelector("#auth-form").addEventListener("submit", (event) => {
   document.querySelector("#auth-message").textContent = "Thanks — this account experience is a frontend-only demo.";
 });
 
-document.querySelector("#listing-form").addEventListener("submit", (event) => {
-  event.preventDefault();
-  const form = event.currentTarget;
-  if (!form.reportValidity()) return;
-  const values = new FormData(form);
-  const name = values.get("name").trim();
-  const description = values.get("description").trim();
-  const contact = values.get("contact").trim();
-  const category = values.get("category");
+document.querySelector("#listing-form").addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-  resourceData.unshift({
-    id: `demo-${Date.now()}`,
-    name,
-    category,
-    location: values.get("location").trim(),
-    availability: "Available now",
-    description: `${description} Demonstration listing submitted in this browser session.`,
-    image: "https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80",
-    contact,
-  });
-  form.reset();
-  document.querySelector("#form-message").textContent = "Your demonstration listing has been added to the resource directory.";
-  setCategory("all");
-  document.querySelector("#resources").scrollIntoView({ behavior: "smooth" });
+    const form = event.currentTarget;
+    if (!form.reportValidity()) return;
+
+    const values = new FormData(form);
+
+    const resource = {
+        business_id: 1,
+        title: values.get("name").trim(),
+        category: values.get("category") === "Machinery & Equipment"
+            ? "Machinery"
+            : values.get("category"),
+        description: values.get("description").trim(),
+        quantity: Number(values.get("quantity")),
+        unit: values.get("unit").trim(),
+        price: Number(values.get("price")),
+        area: values.get("location").trim()
+    };
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/resources", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(resource)
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Could not add resource.");
+        }
+
+        form.reset();
+        document.querySelector("#form-message").textContent =
+            "Resource successfully added!";
+
+        await loadResources();
+
+        setCategory("all");
+        document.querySelector("#resources").scrollIntoView({
+            behavior: "smooth"
+        });
+
+    } catch (error) {
+        console.error("Resource submission error:", error);
+        document.querySelector("#form-message").textContent =
+            "Could not add resource. Please try again.";
+    }
 });
 
 document.querySelector("#current-year").textContent = new Date().getFullYear();
@@ -203,3 +233,36 @@ document.addEventListener("keydown", (event) => {
 });
 
 renderResources();
+
+async function loadResources() {
+    try {
+        const response = await fetch("http://127.0.0.1:5000/resources");
+        const data = await response.json();
+
+        resourceData.length = 0;
+
+        data.resources.forEach(resource => {
+            resourceData.push({
+                id: String(resource.id),
+                name: resource.title,
+                category: resource.category,
+                location: resource.area,
+                quantity: resource.quantity,
+                price: resource.price,
+                description: resource.description || "",
+                availability: "Available now",
+                contact: "Contact details unavailable",
+                image: resource.category === "Machinery"
+                    ? "https://images.unsplash.com/photo-1567789884554-0b844b597180?auto=format&fit=crop&w=800&q=80"
+                  : "https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80"
+            });
+        });
+
+        renderResources();
+
+    } catch (error) {
+        console.error("Could not load resources:", error);
+    }
+}
+
+loadResources();
